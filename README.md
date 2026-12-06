@@ -32,8 +32,19 @@ The three-cell study considered three firing patterns.
 
 A phase portrait helps explain the response of one cell. Aligned voltage traces show whether the cells fire together or take turns. Reading the two views together connects the geometry of the equations to the timing of the network.
 
+## Run the network experiments
+
+[run_networks.m](run_networks.m) brings together ten adapted experiments. Run `run_networks(1)` in MATLAB for the first experiment or `run_networks` to generate the full set of PNGs in results/run_networks. Each experiment has its own local function and retains the original source filename in a comment.
+
+| Cases | Experiment |
+| --- | --- |
+| 1–3 | Chemical coupling, rebound and electrical coupling |
+| 4–5 | Saddle-node and supercritical Hopf sweeps using fsolve from the Optimization Toolbox |
+| 6–8 | Excitatory and inhibitory pairs with different recovery functions |
+| 9–10 | Inhibitory pairs with explicit synaptic variables |
+
 ## Project background
 
-This study was completed for Dynamical Foundations in Neuroscience at Georgia State University in Spring 2025. The original network simulation files and full figure collection remain in the project archive.
+This study was completed for Dynamical Foundations in Neuroscience at Georgia State University in Spring 2025. The MATLAB experiments are adaptations of course examples. The three unmodified examples are excluded.
 
 Sheriff A. Akeeb
