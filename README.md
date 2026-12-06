@@ -1,50 +1,38 @@
 # Excitability and rhythm in FitzHugh–Nagumo networks
 
-A neuron can fire just after an inhibitory signal is released. How can this rebound organize a rhythm across a small network? I studied that question by moving from a single excitable cell to pairs and then to three coupled neurons.
+Can inhibition help organize a rhythm? A suppressed cell can rebound when its inhibitory input ends. I studied this behavior by moving from a single neuron to electrical and chemical coupling, then comparing the firing order of small networks.
 
-**[Run the single-neuron example](single_neuron.ipynb)** · This companion notebook plots the voltage and phase plane for two currents. It uses Python 3, NumPy and Matplotlib.
+[Interactive notebook](implementation/single_neuron.ipynb) · [Ten MATLAB cases](implementation/run_networks.m) · [Input currents](data/) · [Results](results/) · [Course references](course-materials/)
 
-## One neuron
+![Voltage trajectories and phase plane](results/neuron.png)
 
-The fast variable $v$ represents membrane voltage, and $w$ is a slower recovery variable. With external current $I$, the model used in the project is
+## What changes when the current increases?
 
-$$
-\frac{dv}{dt}=v-\frac{v^3}{3}-w+I
-$$
+After the initial 80 time units, the run with current 0.2 produced **0** upward voltage crossings. The run with current 0.5 produced **4**. Halving the integration step from 0.02 to 0.01 preserved both counts. The phase plane shows the voltage and recovery variable together, so a single transient can be distinguished from a persistent cycle.
 
-$$
-\frac{dw}{dt}=0.08(v+0.7-0.8w).
-$$
+The model uses $dv/dt = v-v^3/3-w+I$ and $dw/dt=0.08(v+0.7-0.8w)$. The voltage nullcline moves with current. Its intersection with the recovery nullcline determines the equilibrium.
 
-The voltage nullcline is the cubic $w=v-v^3/3+I$. The recovery nullcline is the line $w=(v+0.7)/0.8$. Their intersection gives the equilibrium. Changing the input current shifts the cubic and can change the stability of this equilibrium.
+## Run it on GitHub
 
-## From a pair to a network
+[Open Run project](https://github.com/SheriffACode/fitzhugh-nagumo-networks/actions/workflows/run-project.yml) and select **Run workflow** on `main`. Open the completed run and download the results under **Artifacts**. The workflow runs two single-neuron experiments with a half-step convergence check. It has read-only access to the repository. If you are visiting the project, fork it and run the workflow from the Actions tab of your fork.
 
-For a pair of neurons, I compared electrical coupling with excitatory and inhibitory chemical synapses. With inhibition, the important event can occur when the input is released. The suppressed cell can rebound and fire, changing which cell is active next.
+For a local run, use Python 3.11 in a fresh environment at the repository root.
 
-The three-cell study considered three firing patterns.
+```bash
+python -m pip install -r requirements.txt
+python run.py
+```
 
-| Pattern | Firing order | What to look for in a voltage trace |
+[run.py](run.py) writes to `outputs/`. The [saved results](results/) remain available for comparison.
+
+## Explore the network experiments in MATLAB
+
+From the root, run `addpath('implementation')` then `run_networks` for the full series, or `run_networks(2)` for the post-inhibitory rebound experiment. Cases 4 and 5 require the Optimization Toolbox for `fsolve`. The Python run covers the reference neuron. MATLAB is required to regenerate the network figures.
+
+| Cases | Focus | What to inspect |
 | --- | --- | --- |
-| Forward sequence | 1 → 2 → 3 | Peaks occur in a repeating order. |
-| Reverse sequence | 3 → 2 → 1 | The order reverses when the direction of coupling changes. |
-| Divergent rhythm | 2 → 1 and 3 | The two outer cells rebound at nearly the same time. |
+| 1–3 | Chemical coupling, rebound and electrical coupling | Does firing resume after inhibition ends? |
+| 4–5 | Saddle-node and Hopf behavior | Which equilibria persist as the current changes? |
+| 6–10 | Coupling functions and inhibition | Compare the order and spacing of successive peaks. |
 
-A phase portrait helps explain the response of one cell. Aligned voltage traces show whether the cells fire together or take turns. Reading the two views together connects the geometry of the equations to the timing of the network.
-
-## Run the network experiments
-
-[run_networks.m](run_networks.m) brings together ten adapted experiments. Run `run_networks(1)` in MATLAB for the first experiment or `run_networks` to generate the full set of PNGs in results/run_networks. Each experiment has its own local function and retains the original source filename in a comment.
-
-| Cases | Experiment |
-| --- | --- |
-| 1–3 | Chemical coupling, rebound and electrical coupling |
-| 4–5 | Saddle-node and supercritical Hopf sweeps using fsolve from the Optimization Toolbox |
-| 6–8 | Excitatory and inhibitory pairs with different recovery functions |
-| 9–10 | Inhibitory pairs with explicit synaptic variables |
-
-## Project background
-
-This study was completed for Dynamical Foundations in Neuroscience at Georgia State University in Spring 2025. The MATLAB experiments are adaptations of course examples. The three unmodified examples are excluded.
-
-Sheriff A. Akeeb
+The [source guide](course-materials/) identifies the course examples separately from my adaptations.
