@@ -2,6 +2,8 @@
 
 A neuron can fire just after an inhibitory signal is released. How can this rebound organize a rhythm across a small network? I studied that question by moving from a single excitable cell to pairs and then to three coupled neurons.
 
+**[Run the single-neuron example](single_neuron.ipynb)** · This companion notebook plots the voltage and phase plane for two currents. It uses Python 3, NumPy and Matplotlib.
+
 ## One neuron
 
 The fast variable $v$ represents membrane voltage, and $w$ is a slower recovery variable. With external current $I$, the model used in the project is
